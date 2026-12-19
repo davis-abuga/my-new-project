@@ -57,6 +57,7 @@
             cursor: pointer;
             transition: transform 0.2s, box-shadow 0.2s;
             animation: float 2s ease-in-out infinite;
+            margin: 5px;
         }
         button:hover {
             transform: translateY(-2px);
@@ -209,6 +210,7 @@
             <ul id="cart-items"></ul>
             <p id="cart-total">Total: $0</p>
             <button onclick="checkout()">Checkout</button>
+            <button onclick="clearCart()">Clear Cart</button>
         </div>
     </section>
 
@@ -300,6 +302,17 @@
 
             const total = cart.reduce((sum, c) => sum + c.price * c.qty, 0);
             totalEl.textContent = "Total: $" + total;
+        }
+
+        function clearCart() {
+            if (cart.length === 0) {
+                alert("Your cart is already empty!");
+                return;
+            }
+            if (confirm("Are you sure you want to clear your cart?")) {
+                cart = [];
+                updateCart();
+            }
         }
 
         function checkout() {

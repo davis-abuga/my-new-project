@@ -90,6 +90,9 @@
             border: none;
             font-size: 16px;
         }
+        #search {
+            margin-bottom: 10px;
+        }
         .shop {
             display: flex;
             justify-content: center;
@@ -182,7 +185,7 @@
         <p>I am learning web development with GitHub Copilot. This site is my first project!</p>
 
         <h2>My Mini Shop</h2>
-                <input type="text" id="search" placeholder="Search products..." onkeyup="filterProducts()">
+        <input type="text" id="search" placeholder="Search products..." onkeyup="filterProducts()">
         <div class="shop">
             <div class="product">
                 <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=300&h=200&fit=crop" alt="T-Shirt">
@@ -304,7 +307,6 @@
             const total = cart.reduce((sum, c) => sum + c.price * c.qty, 0);
             totalEl.textContent = "Total: $" + total;
 
-            // Save cart to browser memory
             localStorage.setItem("savedCart", JSON.stringify(cart));
         }
 
@@ -374,6 +376,21 @@
                 document.getElementById('status').textContent = "Network error. Please try again.";
             }
         });
+
+        // Product search filter
+        function filterProducts() {
+            const input = document.getElementById("search").value.toLowerCase();
+            const products = document.querySelectorAll(".product");
+
+            products.forEach(product => {
+                const name = product.querySelector("h3").textContent.toLowerCase();
+                if (name.includes(input)) {
+                    product.style.display = "block";
+                } else {
+                    product.style.display = "none";
+                }
+            });
+        }
 
         // Show saved cart when page loads
         updateCart();

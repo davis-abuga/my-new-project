@@ -183,6 +183,16 @@
             transform: translateY(-3px);
             box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
         }
+        #checkout-form {
+            display: none;
+            margin-top: 20px;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 20px;
+            border-radius: 12px;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
     </style>
 </head>
 <body>
@@ -257,8 +267,17 @@
             <h3>Your Cart</h3>
             <ul id="cart-items"></ul>
             <p id="cart-total">Total: $0</p>
-            <button onclick="checkout()">Checkout</button>
+            <button onclick="showCheckoutForm()">Checkout</button>
             <button onclick="clearCart()">Clear Cart</button>
+        </div>
+
+        <div id="checkout-form">
+            <h3>Delivery Details</h3>
+            <input type="text" id="custName" placeholder="Your Full Name" required><br>
+            <input type="tel" id="custPhone" placeholder="Phone Number" required><br>
+            <textarea id="custAddress" placeholder="Delivery Address" required></textarea><br>
+            <button onclick="submitOrder()">Place Order</button>
+            <button onclick="hideCheckoutForm()">Cancel</button>
         </div>
     </section>
 
@@ -315,7 +334,7 @@
         }
         animate();
 
-        // Mini Shop cart with quantity (saved in browser memory)
+        // Mini Shop cart
         let cart = JSON.parse(localStorage.getItem("savedCart") || "[]");
 
         function addToCart(item, price) {
@@ -364,12 +383,29 @@
             if (confirm("Are you sure you want to clear your cart?")) {
                 cart = [];
                 updateCart();
+                hideCheckoutForm();
             }
         }
 
-        function checkout() {
+        function showCheckoutForm() {
             if (cart.length === 0) {
                 alert("Your cart is empty!");
+                return;
+            }
+            document.getElementById("checkout-form").style.display = "block";
+        }
+
+        function hideCheckoutForm() {
+            document.getElementById("checkout-form").style.display = "none";
+        }
+
+        function submitOrder() {
+            const name = document.getElementById("custName").value.trim();
+            const phone = document.getElementById("custPhone").value.trim();
+            const address = document.getElementById("custAddress").value.trim();
+
+            if (!name || !phone || !address) {
+                alert("Please fill in your name, phone, and address.");
                 return;
             }
 
@@ -377,8 +413,10 @@
             const total = cart.reduce((sum, c) => sum + c.price * c.qty, 0);
 
             const formData = new FormData();
-            formData.append("name", "Shop Customer");
+            formData.append("name", name);
             formData.append("email", "shop@example.com");
+            formData.append("phone", phone);
+            formData.append("address", address);
             formData.append("message", "New order: " + orderSummary + " | Total: $" + total);
 
             fetch("https://formspree.io/f/xeaklbnb", {
@@ -387,9 +425,10 @@
                 headers: { "Accept": "application/json" }
             }).then(response => {
                 if (response.ok) {
-                    alert("Order placed! Total: $" + total + "\nWe received your order.");
+                    alert("Order placed! Total: $" + total + "\nThank you, " + name + "!");
                     cart = [];
                     updateCart();
+                    hideCheckoutForm();
                 } else {
                     alert("Order failed. Please try again.");
                 }

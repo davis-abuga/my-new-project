@@ -160,6 +160,29 @@
             font-size: 12px;
             animation: none;
         }
+        #backToTop {
+            display: none;
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: white;
+            color: #1e3c72;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            z-index: 20;
+            animation: none;
+            padding: 0;
+            margin: 0;
+        }
+        #backToTop:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
     </style>
 </head>
 <body>
@@ -207,6 +230,27 @@
                 <p>$40</p>
                 <button onclick="addToCart('Hoodie', 40)">Add to Cart</button>
             </div>
+
+            <div class="product">
+                <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=300&h=200&fit=crop" alt="Jacket">
+                <h3>Jacket</h3>
+                <p>$55</p>
+                <button onclick="addToCart('Jacket', 55)">Add to Cart</button>
+            </div>
+
+            <div class="product">
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300&h=200&fit=crop" alt="Sneakers">
+                <h3>Sneakers</h3>
+                <p>$65</p>
+                <button onclick="addToCart('Sneakers', 65)">Add to Cart</button>
+            </div>
+
+            <div class="product">
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300&h=200&fit=crop" alt="Watch">
+                <h3>Watch</h3>
+                <p>$80</p>
+                <button onclick="addToCart('Watch', 80)">Add to Cart</button>
+            </div>
         </div>
 
         <div id="cart-box">
@@ -229,6 +273,8 @@
         </form>
         <p id="status"></p>
     </section>
+
+    <button id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">↑</button>
 
     <script>
         // Live clock
@@ -391,6 +437,16 @@
                 }
             });
         }
+
+        // Back to top button visibility
+        window.addEventListener("scroll", function() {
+            const btn = document.getElementById("backToTop");
+            if (window.scrollY > 300) {
+                btn.style.display = "block";
+            } else {
+                btn.style.display = "none";
+            }
+        });
 
         // Show saved cart when page loads
         updateCart();

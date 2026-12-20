@@ -266,7 +266,7 @@
         animate();
 
         // Mini Shop cart with quantity
-        let cart = [];
+        let cart = JSON.parse(localStorage.getItem("savedCart") || "[]");
 
         function addToCart(item, price) {
             const existing = cart.find(c => c.item === item);
@@ -302,6 +302,7 @@
 
             const total = cart.reduce((sum, c) => sum + c.price * c.qty, 0);
             totalEl.textContent = "Total: $" + total;
+            localStorage.setItem("savedCart", JSON.stringify(cart));
         }
 
         function clearCart() {
@@ -370,6 +371,7 @@
                 document.getElementById('status').textContent = "Network error. Please try again.";
             }
         });
+        updateCart();
     </script>
 
 </body>

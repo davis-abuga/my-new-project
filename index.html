@@ -193,6 +193,10 @@
             margin-left: auto;
             margin-right: auto;
         }
+        #whatsappBtn {
+            background-color: #25D366;
+            color: white;
+        }
     </style>
 </head>
 <body>
@@ -269,6 +273,7 @@
             <p id="cart-total">Total: $0</p>
             <button onclick="showCheckoutForm()">Checkout</button>
             <button onclick="clearCart()">Clear Cart</button>
+            <button id="whatsappBtn" onclick="orderViaWhatsApp()">Order via WhatsApp</button>
         </div>
 
         <div id="checkout-form">
@@ -435,6 +440,23 @@
             }).catch(() => {
                 alert("Network error. Please try again.");
             });
+        }
+
+        // WhatsApp order
+        function orderViaWhatsApp() {
+            if (cart.length === 0) {
+                alert("Your cart is empty!");
+                return;
+            }
+
+            const phone = "254700000000"; // 🔴 REPLACE WITH YOUR WHATSAPP NUMBER (country code, no +)
+            const orderSummary = cart.map(c => `${c.item} x${c.qty} ($${c.price * c.qty})`).join("\n");
+            const total = cart.reduce((sum, c) => sum + c.price * c.qty, 0);
+
+            const text = "Hello! I want to order:\n" + orderSummary + "\nTotal: $" + total;
+            const url = "https://wa.me/" + phone + "?text=" + encodeURIComponent(text);
+
+            window.open(url, "_blank");
         }
 
         // Formspree AJAX contact form

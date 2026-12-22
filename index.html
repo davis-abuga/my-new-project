@@ -236,45 +236,58 @@
 
         <h2>My Mini Shop</h2>
         <input type="text" id="search" placeholder="Search products..." onkeyup="filterProducts()">
+        <div class="category-btns">
+    <button onclick="filterCategory('all')">All</button>
+    <button onclick="filterCategory('clothing')">Clothing</button>
+    <button onclick="filterCategory('accessories')">Accessories</button>
+</div>
         <div class="shop">
-            <div class="product">
+            .category-btns {
+    margin: 15px 0;
+}
+.category-btns button {
+    padding: 8px 16px;
+    font-size: 14px;
+    animation: none;
+}
+            </style>
                 <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=300&h=200&fit=crop" alt="T-Shirt">
-                <h3>T-Shirt</h3>
+                <h3>T-Shirt</h3><div class="product" data-category="clothing">
                 <p>$20</p>
                 <button onclick="addToCart('T-Shirt', 20)">Add to Cart</button>
             </div>
 
             <div class="product">
                 <img src="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=300&h=200&fit=crop" alt="Cap">
-                <h3>Cap</h3>
+                <h3>Cap</h3><div class="product" data-category="accessories">
                 <p>$15</p>
                 <button onclick="addToCart('Cap', 15)">Add to Cart</button>
             </div>
 
             <div class="product">
                 <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=300&h=200&fit=crop" alt="Hoodie">
-                <h3>Hoodie</h3>
+                <h3>Hoodie</h3><div class="product" data-category="clothing">
                 <p>$40</p>
                 <button onclick="addToCart('Hoodie', 40)">Add to Cart</button>
             </div>
 
             <div class="product">
                 <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=300&h=200&fit=crop" alt="Jacket">
-                <h3>Jacket</h3>
+                <h3>Jacket</h3><div class="product" data-category="clothing">
                 <p>$55</p>
                 <button onclick="addToCart('Jacket', 55)">Add to Cart</button>
             </div>
 
             <div class="product">
                 <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300&h=200&fit=crop" alt="Sneakers">
-                <h3>Sneakers</h3>
+                <h3>Sneakers</h3><div class="product" data-category="accessories">
                 <p>$65</p>
                 <button onclick="addToCart('Sneakers', 65)">Add to Cart</button>
             </div>
 
             <div class="product">
                 <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300&h=200&fit=crop" alt="Watch">
-                <h3>Watch</h3>
+                <h3>Watch</h3><div class="product" data-category="accessories">
                 <p>$80</p>
                 <button onclick="addToCart('Watch', 80)">Add to Cart</button>
             </div>
@@ -528,6 +541,17 @@
 
         // Show saved cart when page loads
         updateCart();
+        function filterCategory(category) {
+    const products = document.querySelectorAll(".product");
+    products.forEach(product => {
+        const cat = product.getAttribute("data-category");
+        if (category === "all" || cat === category) {
+            product.style.display = "block";
+        } else {
+            product.style.display = "none";
+        }
+    });
+}
     </script>
 
 </body>

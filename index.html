@@ -1,8 +1,18 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>My First Page</title>
+    <title>Davis Mini Shop</title>
     <style>
+        :root {
+            --bg1: #1e3c72;
+            --bg2: #2a5298;
+            --text: white;
+        }
+        body.light-mode {
+            --bg1: #e8eef7;
+            --bg2: #c9daf8;
+            --text: #1e3c72;
+        }
         html, body {
             margin: 0;
             padding: 0;
@@ -10,13 +20,14 @@
             scroll-behavior: smooth;
         }
         body {
-            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            background: linear-gradient(135deg, var(--bg1), var(--bg2));
             text-align: center;
-            color: white;
+            color: var(--text);
             font-family: Arial, sans-serif;
             padding-top: 80px;
             position: relative;
             overflow-x: hidden;
+            transition: background 0.4s, color 0.4s;
         }
         nav {
             position: fixed;
@@ -27,16 +38,31 @@
             background: rgba(0, 0, 0, 0.25);
             backdrop-filter: blur(5px);
             z-index: 10;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 5px;
         }
-        nav a {
-            color: white;
+        nav a, #themeToggle {
+            color: var(--text);
             text-decoration: none;
-            margin: 0 20px;
+            margin: 0 12px;
             font-weight: bold;
             font-size: 18px;
         }
-        nav a:hover {
+        nav a:hover, #themeToggle:hover {
             text-decoration: underline;
+        }
+        #themeToggle {
+            background: transparent;
+            border: 1px solid var(--text);
+            border-radius: 20px;
+            padding: 4px 10px;
+            cursor: pointer;
+            font-size: 16px;
+            animation: none;
+            margin: 0 12px;
         }
         #cart-count {
             display: inline-block;
@@ -55,9 +81,7 @@
             position: relative;
             z-index: 2;
         }
-        h1 {
-            font-size: 3rem;
-        }
+        h1 { font-size: 3rem; }
         button {
             background-color: white;
             color: #1e3c72;
@@ -73,6 +97,11 @@
         button:hover {
             transform: translateY(-2px);
             box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            animation: none;
         }
         @keyframes float {
             0%, 100% { transform: translateY(0); }
@@ -104,6 +133,14 @@
         #search {
             margin-bottom: 10px;
         }
+        .category-btns {
+            margin: 15px 0;
+        }
+        .category-btns button {
+            padding: 8px 16px;
+            font-size: 14px;
+            animation: none;
+        }
         .shop {
             display: flex;
             justify-content: center;
@@ -117,9 +154,12 @@
             border-radius: 12px;
             width: 150px;
         }
-        .product h3 {
-            margin: 10px 0;
+        body.light-mode .product,
+        body.light-mode #cart-box,
+        body.light-mode #checkout-form {
+            background: rgba(255, 255, 255, 0.6);
         }
+        .product h3 { margin: 10px 0; }
         .product button {
             padding: 8px 14px;
             font-size: 14px;
@@ -132,6 +172,22 @@
             border-radius: 8px;
             margin-bottom: 10px;
             background: rgba(255, 255, 255, 0.2);
+        }
+        .stock-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        .in-stock {
+            background: #2ed573;
+            color: #fff;
+        }
+        .out-stock {
+            background: #ff4757;
+            color: #fff;
         }
         .profile {
             width: 140px;
@@ -208,6 +264,26 @@
             background-color: #25D366;
             color: white;
         }
+        #order-success {
+            display: none;
+            margin-top: 20px;
+            background: #2ed573;
+            color: white;
+            padding: 15px;
+            border-radius: 12px;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: bold;
+        }
+        @media (max-width: 600px) {
+            nav a, #themeToggle {
+                font-size: 14px;
+                margin: 0 8px;
+            }
+            h1 { font-size: 2rem; }
+            .product { width: 130px; }
+        }
     </style>
 </head>
 <body>
@@ -219,6 +295,7 @@
         <a href="#about">About</a>
         <a href="#contact">Contact Us</a>
         <a href="#about">🛒 Cart <span id="cart-count">0</span></a>
+        <button id="themeToggle" onclick="toggleTheme()">🌙</button>
     </nav>
 
     <section id="home">
@@ -231,63 +308,60 @@
 
     <section id="about">
         <h2>About Me</h2>
-        
-        
+        <p>Hi, I'm Davis Abuga from Kenya. I'm learning web development and building my first online shop with GitHub Copilot. Welcome to my store!</p>
 
         <h2>My Mini Shop</h2>
         <input type="text" id="search" placeholder="Search products..." onkeyup="filterProducts()">
         <div class="category-btns">
-    <button onclick="filterCategory('all')">All</button>
-    <button onclick="filterCategory('clothing')">Clothing</button>
-    <button onclick="filterCategory('accessories')">Accessories</button>
-</div>
+            <button onclick="filterCategory('all')">All</button>
+            <button onclick="filterCategory('clothing')">Clothing</button>
+            <button onclick="filterCategory('accessories')">Accessories</button>
+        </div>
         <div class="shop">
-            .category-btns {
-    margin: 15px 0;
-}
-.category-btns button {
-    padding: 8px 16px;
-    font-size: 14px;
-    animation: none;
-}
-            </style>
+            <div class="product" data-category="clothing">
                 <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=300&h=200&fit=crop" alt="T-Shirt">
-                <h3>T-Shirt</h3><div class="product" data-category="clothing">
+                <span class="stock-badge in-stock">In Stock</span>
+                <h3>T-Shirt</h3>
                 <p>$20</p>
                 <button onclick="addToCart('T-Shirt', 20)">Add to Cart</button>
             </div>
 
-            <div class="product">
+            <div class="product" data-category="accessories">
                 <img src="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=300&h=200&fit=crop" alt="Cap">
-                <h3>Cap</h3><div class="product" data-category="accessories">
+                <span class="stock-badge in-stock">In Stock</span>
+                <h3>Cap</h3>
                 <p>$15</p>
                 <button onclick="addToCart('Cap', 15)">Add to Cart</button>
             </div>
 
-            <div class="product">
+            <div class="product" data-category="clothing">
                 <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=300&h=200&fit=crop" alt="Hoodie">
-                <h3>Hoodie</h3><div class="product" data-category="clothing">
+                <span class="stock-badge in-stock">In Stock</span>
+                <h3>Hoodie</h3>
                 <p>$40</p>
                 <button onclick="addToCart('Hoodie', 40)">Add to Cart</button>
             </div>
 
-            <div class="product">
+            <div class="product" data-category="clothing">
                 <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=300&h=200&fit=crop" alt="Jacket">
-                <h3>Jacket</h3><div class="product" data-category="clothing">
+                <span class="stock-badge out-stock">Out of Stock</span>
+                <h3>Jacket</h3>
                 <p>$55</p>
-                <button onclick="addToCart('Jacket', 55)">Add to Cart</button>
+                <button disabled>Out of Stock</button>
             </div>
 
-            <div class="product">
+            <div class="product" data-category="accessories">
                 <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300&h=200&fit=crop" alt="Sneakers">
-                <h3>Sneakers</h3><div class="product" data-category="accessories">
+                <span class="stock-badge in-stock">In Stock</span>
+                <h3>Sneakers</h3>
                 <p>$65</p>
                 <button onclick="addToCart('Sneakers', 65)">Add to Cart</button>
             </div>
 
-            <div class="product">
+            <div class="product" data-category="accessories">
                 <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300&h=200&fit=crop" alt="Watch">
-                <h3>Watch</h3><div class="product" data-category="accessories">
+                <span class="stock-badge in-stock">In Stock</span>
+                <h3>Watch</h3>
                 <p>$80</p>
                 <button onclick="addToCart('Watch', 80)">Add to Cart</button>
             </div>
@@ -310,6 +384,8 @@
             <button onclick="submitOrder()">Place Order</button>
             <button onclick="hideCheckoutForm()">Cancel</button>
         </div>
+
+        <div id="order-success"></div>
     </section>
 
     <section id="contact">
@@ -364,6 +440,13 @@
             requestAnimationFrame(animate);
         }
         animate();
+
+        // Theme toggle
+        function toggleTheme() {
+            document.body.classList.toggle("light-mode");
+            const btn = document.getElementById("themeToggle");
+            btn.textContent = document.body.classList.contains("light-mode") ? "☀️" : "🌙";
+        }
 
         // Mini Shop cart
         let cart = JSON.parse(localStorage.getItem("savedCart") || "[]");
@@ -460,7 +543,7 @@
                 headers: { "Accept": "application/json" }
             }).then(response => {
                 if (response.ok) {
-                    alert("Order placed! Total: $" + total + "\nThank you, " + name + "!");
+                    showOrderSuccess(`Order placed! Total: $${total}. Thank you, ${name}! We will contact you on ${phone}.`);
                     cart = [];
                     updateCart();
                     hideCheckoutForm();
@@ -470,6 +553,13 @@
             }).catch(() => {
                 alert("Network error. Please try again.");
             });
+        }
+
+        function showOrderSuccess(msg) {
+            const box = document.getElementById("order-success");
+            box.textContent = msg;
+            box.style.display = "block";
+            setTimeout(() => { box.style.display = "none"; }, 6000);
         }
 
         // WhatsApp order
@@ -521,7 +611,16 @@
 
             products.forEach(product => {
                 const name = product.querySelector("h3").textContent.toLowerCase();
-                if (name.includes(input)) {
+                product.style.display = name.includes(input) ? "block" : "none";
+            });
+        }
+
+        // Category filter
+        function filterCategory(category) {
+            const products = document.querySelectorAll(".product");
+            products.forEach(product => {
+                const cat = product.getAttribute("data-category");
+                if (category === "all" || cat === category) {
                     product.style.display = "block";
                 } else {
                     product.style.display = "none";
@@ -532,26 +631,11 @@
         // Back to top button visibility
         window.addEventListener("scroll", function() {
             const btn = document.getElementById("backToTop");
-            if (window.scrollY > 300) {
-                btn.style.display = "block";
-            } else {
-                btn.style.display = "none";
-            }
+            btn.style.display = window.scrollY > 300 ? "block" : "none";
         });
 
         // Show saved cart when page loads
         updateCart();
-        function filterCategory(category) {
-    const products = document.querySelectorAll(".product");
-    products.forEach(product => {
-        const cat = product.getAttribute("data-category");
-        if (category === "all" || cat === category) {
-            product.style.display = "block";
-        } else {
-            product.style.display = "none";
-        }
-    });
-}
     </script>
 
 </body>

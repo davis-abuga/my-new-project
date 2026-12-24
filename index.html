@@ -484,8 +484,11 @@
                 </li>`
             ).join("");
 
-            const total = cart.reduce((sum, c) => sum + c.price * c.qty, 0);
-            totalEl.textContent = "Total: $" + total;
+                       const subtotal = cart.reduce((sum, c) => sum + c.price * c.qty, 0);
+            const delivery = subtotal === 0 ? 0 : (subtotal >= 50 ? 0 : 3);
+            const total = subtotal + delivery;
+
+            totalEl.innerHTML = `Subtotal: $${subtotal}<br>Delivery: ${delivery === 0 ? "FREE" : "$" + delivery}<br><strong>Total: $${total}</strong>`;
 
             const totalItems = cart.reduce((sum, c) => sum + c.qty, 0);
             countEl.textContent = totalItems;
@@ -528,14 +531,15 @@
             }
 
             const orderSummary = cart.map(c => `${c.item} x${c.qty} ($${c.price * c.qty})`).join(", ");
-            const total = cart.reduce((sum, c) => sum + c.price * c.qty, 0);
-
+            const subtotal = cart.reduce((sum, c) => sum + c.price * c.qty, 0);
+            const delivery = subtotal >= 50 ? 0 : 3;
+            const total = subtotal + delivery;
             const formData = new FormData();
             formData.append("name", name);
             formData.append("email", "shop@example.com");
             formData.append("phone", phone);
             formData.append("address", address);
-            formData.append("message", "New order: " + orderSummary + " | Total: $" + total);
+            formData.append("message", "New order: " + orderSummary + " | Subtotal: $" + subtotal + " | Delivery: $" + delivery + " | Total: $" + total);
 
                         const orderNumber = "ORD-" + Math.floor(100000 + Math.random() * 900000);
             formData.append("order_number", orderNumber);
@@ -574,8 +578,9 @@
 
             const phone = "254757891982";
             const orderSummary = cart.map(c => `${c.item} x${c.qty} ($${c.price * c.qty})`).join("\n");
-            const total = cart.reduce((sum, c) => sum + c.price * c.qty, 0);
-
+            const subtotal = cart.reduce((sum, c) => sum + c.price * c.qty, 0);
+            const delivery = subtotal >= 50 ? 0 : 3;
+            const total = subtotal + delivery;
             const orderNumber = "ORD-" + Math.floor(100000 + Math.random() * 900000);
 const text = "Order " + orderNumber + "\nHello! I want to order:\n" + orderSummary + "\nTotal: $" + total;
             const url = "https://wa.me/" + phone + "?text=" + encodeURIComponent(text);

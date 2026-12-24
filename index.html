@@ -156,7 +156,8 @@
         }
         body.light-mode .product,
         body.light-mode #cart-box,
-        body.light-mode #checkout-form {
+        body.light-mode #checkout-form,
+        body.light-mode #info details {
             background: rgba(255, 255, 255, 0.6);
         }
         .product h3 { margin: 10px 0; }
@@ -276,14 +277,7 @@
             margin-right: auto;
             font-weight: bold;
         }
-        @media (max-width: 600px) {
-            nav a, #themeToggle {
-                font-size: 14px;
-                margin: 0 8px;
-            }
-            h1 { font-size: 2rem; }
-            .product { width: 130px; }
-        }        #info details {
+        #info details {
             background: rgba(255, 255, 255, 0.15);
             margin: 15px auto;
             padding: 15px 20px;
@@ -300,10 +294,15 @@
             margin: 10px 0 0;
             font-size: 15px;
         }
-        body.light-mode #info details {
-            background: rgba(255, 255, 255, 0.6);
+        @media (max-width: 600px) {
+            nav a, #themeToggle {
+                font-size: 14px;
+                margin: 0 8px;
+            }
+            h1 { font-size: 2rem; }
+            .product { width: 130px; }
         }
- </style>
+    </style>
 </head>
 <body>
 
@@ -313,9 +312,9 @@
         <a href="#home">Home</a>
         <a href="#about">About</a>
         <a href="#contact">Contact Us</a>
+        <a href="#info">Info</a>
         <a href="#about">🛒 Cart <span id="cart-count">0</span></a>
         <button id="themeToggle" onclick="toggleTheme()">🌙</button>
-                <a href="#info">Info</a>
     </nav>
 
     <section id="home">
@@ -324,30 +323,6 @@
         <p>This is my first website built with GitHub Copilot.</p>
         <button onclick="alert('You clicked me!')">Press Here</button>
         <p id="clock">Loading time...</p>
-    </section>
-        <section id="info">
-        <h2>More Information</h2>
-
-        <details>
-            <summary>❓ Frequently Asked Questions (FAQ)</summary>
-            <p><strong>How do I place an order?</strong><br>Add items to your cart, click Checkout or Order via WhatsApp, and fill in your delivery details.</p>
-            <p><strong>How long does delivery take?</strong><br>Usually 1–3 days within Kenya depending on your location.</p>
-            <p><strong>Can I pay on delivery?</strong><br>Yes, we currently accept cash on delivery and M-Pesa (arranged via WhatsApp).</p>
-        </details>
-
-        <details>
-            <summary>🚚 Delivery & Returns (Terms)</summary>
-            <p><strong>Delivery Fee:</strong> $3 for orders under $50. FREE delivery for orders of $50 and above.</p>
-            <p><strong>Returns:</strong> Items can be returned within 3 days if they are unused and in original condition.</p>
-            <p><strong>Contact:</strong> For any delivery issues, message us on WhatsApp at +254 757 891 982.</p>
-        </details>
-
-        <details>
-            <summary>🔒 Privacy Policy</summary>
-            <p>We only collect the details you enter in our checkout and contact forms (name, phone, address, email, message).</p>
-            <p>Your details are used only to process your order or reply to your message, and are never sold or shared with third parties.</p>
-            <p>Your cart is stored only in your own browser memory.</p>
-        </details>
     </section>
 
     <section id="about">
@@ -444,6 +419,31 @@
         <p id="status"></p>
     </section>
 
+    <section id="info">
+        <h2>More Information</h2>
+
+        <details>
+            <summary>❓ Frequently Asked Questions (FAQ)</summary>
+            <p><strong>How do I place an order?</strong><br>Add items to your cart, click Checkout or Order via WhatsApp, and fill in your delivery details.</p>
+            <p><strong>How long does delivery take?</strong><br>Usually 1–3 days within Kenya depending on your location.</p>
+            <p><strong>Can I pay on delivery?</strong><br>Yes, we currently accept cash on delivery and M-Pesa (arranged via WhatsApp).</p>
+        </details>
+
+        <details>
+            <summary>🚚 Delivery & Returns (Terms)</summary>
+            <p><strong>Delivery Fee:</strong> $3 for orders under $50. FREE delivery for orders of $50 and above.</p>
+            <p><strong>Returns:</strong> Items can be returned within 3 days if they are unused and in original condition.</p>
+            <p><strong>Contact:</strong> For any delivery issues, message us on WhatsApp at +254 757 891 982.</p>
+        </details>
+
+        <details>
+            <summary>🔒 Privacy Policy</summary>
+            <p>We only collect the details you enter in our checkout and contact forms (name, phone, address, email, message).</p>
+            <p>Your details are used only to process your order or reply to your message, and are never sold or shared with third parties.</p>
+            <p>Your cart is stored only in your own browser memory.</p>
+        </details>
+    </section>
+
     <button id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">↑</button>
 
     <script>
@@ -528,7 +528,7 @@
                 </li>`
             ).join("");
 
-                       const subtotal = cart.reduce((sum, c) => sum + c.price * c.qty, 0);
+            const subtotal = cart.reduce((sum, c) => sum + c.price * c.qty, 0);
             const delivery = subtotal === 0 ? 0 : (subtotal >= 50 ? 0 : 3);
             const total = subtotal + delivery;
 
@@ -578,15 +578,16 @@
             const subtotal = cart.reduce((sum, c) => sum + c.price * c.qty, 0);
             const delivery = subtotal >= 50 ? 0 : 3;
             const total = subtotal + delivery;
+
+            const orderNumber = "ORD-" + Math.floor(100000 + Math.random() * 900000);
+
             const formData = new FormData();
             formData.append("name", name);
             formData.append("email", "shop@example.com");
             formData.append("phone", phone);
             formData.append("address", address);
-            formData.append("message", "New order: " + orderSummary + " | Subtotal: $" + subtotal + " | Delivery: $" + delivery + " | Total: $" + total);
-
-                        const orderNumber = "ORD-" + Math.floor(100000 + Math.random() * 900000);
             formData.append("order_number", orderNumber);
+            formData.append("message", "New order " + orderNumber + ": " + orderSummary + " | Subtotal: $" + subtotal + " | Delivery: $" + delivery + " | Total: $" + total);
 
             fetch("https://formspree.io/f/xeaklbnb", {
                 method: "POST",
@@ -625,8 +626,9 @@
             const subtotal = cart.reduce((sum, c) => sum + c.price * c.qty, 0);
             const delivery = subtotal >= 50 ? 0 : 3;
             const total = subtotal + delivery;
+
             const orderNumber = "ORD-" + Math.floor(100000 + Math.random() * 900000);
-const text = "Order " + orderNumber + "\nHello! I want to order:\n" + orderSummary + "\nTotal: $" + total;
+            const text = "Order " + orderNumber + "\nHello! I want to order:\n" + orderSummary + "\nSubtotal: $" + subtotal + "\nDelivery: $" + delivery + "\nTotal: $" + total;
             const url = "https://wa.me/" + phone + "?text=" + encodeURIComponent(text);
 
             window.open(url, "_blank");

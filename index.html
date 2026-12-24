@@ -537,13 +537,16 @@
             formData.append("address", address);
             formData.append("message", "New order: " + orderSummary + " | Total: $" + total);
 
+                        const orderNumber = "ORD-" + Math.floor(100000 + Math.random() * 900000);
+            formData.append("order_number", orderNumber);
+
             fetch("https://formspree.io/f/xeaklbnb", {
                 method: "POST",
                 body: formData,
                 headers: { "Accept": "application/json" }
             }).then(response => {
                 if (response.ok) {
-                    showOrderSuccess(`Order placed! Total: $${total}. Thank you, ${name}! We will contact you on ${phone}.`);
+                    showOrderSuccess(`✅ Order ${orderNumber} placed! Total: $${total}. Thank you, ${name}! We will contact you on ${phone}.`);
                     cart = [];
                     updateCart();
                     hideCheckoutForm();
@@ -573,7 +576,8 @@
             const orderSummary = cart.map(c => `${c.item} x${c.qty} ($${c.price * c.qty})`).join("\n");
             const total = cart.reduce((sum, c) => sum + c.price * c.qty, 0);
 
-            const text = "Hello! I want to order:\n" + orderSummary + "\nTotal: $" + total;
+            const orderNumber = "ORD-" + Math.floor(100000 + Math.random() * 900000);
+const text = "Order " + orderNumber + "\nHello! I want to order:\n" + orderSummary + "\nTotal: $" + total;
             const url = "https://wa.me/" + phone + "?text=" + encodeURIComponent(text);
 
             window.open(url, "_blank");

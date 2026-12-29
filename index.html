@@ -312,6 +312,15 @@
             h1 { font-size: 2rem; }
             .product { width: 130px; }
         }
+                select {
+            width: 80%;
+            max-width: 400px;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: none;
+            font-size: 16px;
+        }
     </style>
 </head>
 <body>
@@ -405,11 +414,24 @@
             <button id="whatsappBtn" onclick="orderViaWhatsApp()">Order via WhatsApp</button>
         </div>
 
-        <div id="checkout-form">
+               <div id="checkout-form">
             <h3>Delivery Details</h3>
             <input type="text" id="custName" placeholder="Your Full Name" required><br>
-            <input type="tel" id="custPhone" placeholder="Phone Number" required><br>
-            <textarea id="custAddress" placeholder="Delivery Address" required></textarea><br>
+            <input type="tel" id="custPhone" placeholder="Phone Number (e.g. 0757891982)" required><br>
+            <select id="custCounty" required>
+                <option value="">Select County / Town</option>
+                <option value="Nairobi">Nairobi</option>
+                <option value="Mombasa">Mombasa</option>
+                <option value="Kisumu">Kisumu</option>
+                <option value="Nakuru">Nakuru</option>
+                <option value="Eldoret">Eldoret</option>
+                <option value="Thika">Thika</option>
+                <option value="Nyeri">Nyeri</option>
+                <option value="Machakos">Machakos</option>
+                <option value="Kakamega">Kakamega</option>
+                <option value="Other">Other</option>
+            </select><br>
+            <textarea id="custAddress" placeholder="Specific delivery address / landmark" required></textarea><br>
             <button onclick="submitOrder()">Place Order</button>
             <button onclick="hideCheckoutForm()">Cancel</button>
         </div>

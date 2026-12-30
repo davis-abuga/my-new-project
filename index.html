@@ -2,16 +2,6 @@
 <html>
 <head>
     <title>Davis Mini Shop</title>
-        <meta name="description" content="Davis Mini Shop — my first online shop built with HTML, CSS, JavaScript and GitHub Copilot. Clothing and accessories delivered across Kenya.">
-    <meta name="author" content="Davis Abuga">
-    <meta name="keywords" content="Davis shop, Kenya online shop, t-shirts, caps, hoodies, sneakers, watches">
-    <meta property="og:title" content="Davis Mini Shop">
-    <meta property="og:description" content="My first online shop built with GitHub Copilot. Clothing & accessories.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://davis-abuga.github.io/my-new-project/">
-    <meta property="og:image" content="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&h=400&fit=crop">
-    <meta name="twitter:card" content="summary_large_image">
-        <link rel="icon" href="https://fav.farm/🛒">
     <style>
         :root {
             --bg1: #1e3c72;
@@ -131,7 +121,7 @@
             height: 100%;
             z-index: 0;
         }
-        input, textarea {
+        input, textarea, select {
             width: 80%;
             max-width: 400px;
             padding: 10px;
@@ -167,7 +157,8 @@
         body.light-mode .product,
         body.light-mode #cart-box,
         body.light-mode #checkout-form,
-        body.light-mode #info details {
+        body.light-mode #info details,
+        body.light-mode #admin-stock {
             background: rgba(255, 255, 255, 0.6);
         }
         .product h3 { margin: 10px 0; }
@@ -304,6 +295,22 @@
             margin: 10px 0 0;
             font-size: 15px;
         }
+        #admin-stock {
+            margin-top: 30px;
+            background: rgba(255, 255, 255, 0.12);
+            padding: 15px;
+            border-radius: 12px;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        #stock-toggles button {
+            display: block;
+            margin: 6px auto;
+            padding: 8px 16px;
+            font-size: 14px;
+            animation: none;
+        }
         @media (max-width: 600px) {
             nav a, #themeToggle {
                 font-size: 14px;
@@ -311,15 +318,6 @@
             }
             h1 { font-size: 2rem; }
             .product { width: 130px; }
-        }
-                select {
-            width: 80%;
-            max-width: 400px;
-            padding: 10px;
-            margin: 10px 0;
-            border-radius: 8px;
-            border: none;
-            font-size: 16px;
         }
     </style>
 </head>
@@ -345,7 +343,6 @@
     </section>
 
     <section id="about">
-       
         <h2>My Mini Shop</h2>
         <input type="text" id="search" placeholder="Search products..." onkeyup="filterProducts()">
         <div class="category-btns">
@@ -354,52 +351,52 @@
             <button onclick="filterCategory('accessories')">Accessories</button>
         </div>
         <div class="shop">
-            <div class="product" data-category="clothing">
+            <div class="product" data-id="tshirt" data-category="clothing">
                 <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=300&h=200&fit=crop" alt="T-Shirt">
-                <span class="stock-badge in-stock">In Stock</span>
+                <span class="stock-badge"></span>
                 <h3>T-Shirt</h3>
                 <p>$20</p>
-                <button onclick="addToCart('T-Shirt', 20)">Add to Cart</button>
+                <button class="cart-btn" onclick="addToCart('T-Shirt', 20)">Add to Cart</button>
             </div>
 
-            <div class="product" data-category="accessories">
+            <div class="product" data-id="cap" data-category="accessories">
                 <img src="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=300&h=200&fit=crop" alt="Cap">
-                <span class="stock-badge in-stock">In Stock</span>
+                <span class="stock-badge"></span>
                 <h3>Cap</h3>
                 <p>$15</p>
-                <button onclick="addToCart('Cap', 15)">Add to Cart</button>
+                <button class="cart-btn" onclick="addToCart('Cap', 15)">Add to Cart</button>
             </div>
 
-            <div class="product" data-category="clothing">
+            <div class="product" data-id="hoodie" data-category="clothing">
                 <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=300&h=200&fit=crop" alt="Hoodie">
-                <span class="stock-badge in-stock">In Stock</span>
+                <span class="stock-badge"></span>
                 <h3>Hoodie</h3>
                 <p>$40</p>
-                <button onclick="addToCart('Hoodie', 40)">Add to Cart</button>
+                <button class="cart-btn" onclick="addToCart('Hoodie', 40)">Add to Cart</button>
             </div>
 
-            <div class="product" data-category="clothing">
+            <div class="product" data-id="jacket" data-category="clothing">
                 <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=300&h=200&fit=crop" alt="Jacket">
-                <span class="stock-badge out-stock">Out of Stock</span>
+                <span class="stock-badge"></span>
                 <h3>Jacket</h3>
                 <p>$55</p>
-                <button disabled>Out of Stock</button>
+                <button class="cart-btn" onclick="addToCart('Jacket', 55)">Add to Cart</button>
             </div>
 
-            <div class="product" data-category="accessories">
+            <div class="product" data-id="sneakers" data-category="accessories">
                 <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300&h=200&fit=crop" alt="Sneakers">
-                <span class="stock-badge in-stock">In Stock</span>
+                <span class="stock-badge"></span>
                 <h3>Sneakers</h3>
                 <p>$65</p>
-                <button onclick="addToCart('Sneakers', 65)">Add to Cart</button>
+                <button class="cart-btn" onclick="addToCart('Sneakers', 65)">Add to Cart</button>
             </div>
 
-            <div class="product" data-category="accessories">
+            <div class="product" data-id="watch" data-category="accessories">
                 <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300&h=200&fit=crop" alt="Watch">
-                <span class="stock-badge in-stock">In Stock</span>
+                <span class="stock-badge"></span>
                 <h3>Watch</h3>
                 <p>$80</p>
-                <button onclick="addToCart('Watch', 80)">Add to Cart</button>
+                <button class="cart-btn" onclick="addToCart('Watch', 80)">Add to Cart</button>
             </div>
         </div>
 
@@ -412,7 +409,12 @@
             <button id="whatsappBtn" onclick="orderViaWhatsApp()">Order via WhatsApp</button>
         </div>
 
-               <div id="checkout-form">
+        <div id="admin-stock">
+            <h3>🔧 Stock Control (Admin)</h3>
+            <div id="stock-toggles"></div>
+        </div>
+
+        <div id="checkout-form">
             <h3>Delivery Details</h3>
             <input type="text" id="custName" placeholder="Your Full Name" required><br>
             <input type="tel" id="custPhone" placeholder="Phone Number (e.g. 0757891982)" required><br>
@@ -597,10 +599,17 @@
         function submitOrder() {
             const name = document.getElementById("custName").value.trim();
             const phone = document.getElementById("custPhone").value.trim();
+            const county = document.getElementById("custCounty").value;
             const address = document.getElementById("custAddress").value.trim();
 
-            if (!name || !phone || !address) {
-                alert("Please fill in your name, phone, and address.");
+            if (!name || !phone || !county || !address) {
+                alert("Please fill in your name, phone, county, and address.");
+                return;
+            }
+
+            const phonePattern = /^(?:\+?254|0)(7|1)\d{8}$/;
+            if (!phonePattern.test(phone)) {
+                alert("Please enter a valid Kenyan phone number (e.g. 0757891982).");
                 return;
             }
 
@@ -615,9 +624,10 @@
             formData.append("name", name);
             formData.append("email", "shop@example.com");
             formData.append("phone", phone);
+            formData.append("county", county);
             formData.append("address", address);
             formData.append("order_number", orderNumber);
-            formData.append("message", "New order " + orderNumber + ": " + orderSummary + " | Subtotal: $" + subtotal + " | Delivery: $" + delivery + " | Total: $" + total);
+            formData.append("message", "New order " + orderNumber + ": " + orderSummary + " | County: " + county + " | Subtotal: $" + subtotal + " | Delivery: $" + delivery + " | Total: $" + total);
 
             fetch("https://formspree.io/f/xeaklbnb", {
                 method: "POST",
@@ -719,8 +729,55 @@
             btn.style.display = window.scrollY > 300 ? "block" : "none";
         });
 
-        // Show saved cart when page loads
+        // --- Stock Control System ---
+        function getStockState() {
+            return JSON.parse(localStorage.getItem("stockState") || "{}");
+        }
+
+        function setStockState(state) {
+            localStorage.setItem("stockState", JSON.stringify(state));
+        }
+
+        function toggleStock(id) {
+            const state = getStockState();
+            state[id] = state[id] === false ? true : false;
+            setStockState(state);
+            renderStock();
+        }
+
+        function renderStock() {
+            const state = getStockState();
+
+            document.querySelectorAll(".product").forEach(product => {
+                const id = product.getAttribute("data-id");
+                const inStock = state[id] !== false;
+
+                const badge = product.querySelector(".stock-badge");
+                const btn = product.querySelector(".cart-btn");
+
+                if (inStock) {
+                    badge.textContent = "In Stock";
+                    badge.className = "stock-badge in-stock";
+                    btn.disabled = false;
+                } else {
+                    badge.textContent = "Out of Stock";
+                    badge.className = "stock-badge out-stock";
+                    btn.disabled = true;
+                }
+            });
+
+            const box = document.getElementById("stock-toggles");
+            box.innerHTML = Array.from(document.querySelectorAll(".product")).map(p => {
+                const id = p.getAttribute("data-id");
+                const name = p.querySelector("h3").textContent;
+                const inStock = state[id] !== false;
+                return `<button onclick="toggleStock('${id}')">${name}: ${inStock ? "🟢 In Stock" : "🔴 Out of Stock"}</button>`;
+            }).join("<br>");
+        }
+
+        // Show saved cart and stock when page loads
         updateCart();
+        renderStock();
     </script>
 
 </body>

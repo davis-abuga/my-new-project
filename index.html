@@ -330,6 +330,29 @@
             margin: 0;
             text-align: center;
         }
+        #admin-images {
+            margin-top: 20px;
+            background: rgba(255, 255, 255, 0.12);
+            padding: 15px;
+            border-radius: 12px;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        #admin-images select,
+        #admin-images input[type="text"] {
+            width: 90%;
+            margin: 5px auto;
+            display: block;
+            padding: 8px;
+            font-size: 14px;
+        }
+        #admin-images button {
+            padding: 8px 16px;
+            font-size: 14px;
+            animation: none;
+            margin-top: 8px;
+        }
         @media (max-width: 600px) {
             nav a, #themeToggle {
                 font-size: 14px;
@@ -371,7 +394,7 @@
         </div>
         <div class="shop">
             <div class="product" data-id="tshirt" data-category="clothing" data-stock="5">
-              <img src="mytshirt.jpg.png" alt="T-Shirt">
+                <img src="mytshirt.jpg.png" alt="T-Shirt">
                 <span class="stock-badge"></span>
                 <h3>T-Shirt</h3>
                 <p>$20</p>
@@ -431,6 +454,20 @@
         <div id="admin-stock">
             <h3>🔧 Stock Control (Admin)</h3>
             <div id="stock-toggles"></div>
+        </div>
+
+        <div id="admin-images">
+            <h3>🖼️ Change Product Image (Admin)</h3>
+            <select id="imageProductSelect">
+                <option value="tshirt">T-Shirt</option>
+                <option value="cap">Cap</option>
+                <option value="hoodie">Hoodie</option>
+                <option value="jacket">Jacket</option>
+                <option value="sneakers">Sneakers</option>
+                <option value="watch">Watch</option>
+            </select>
+            <input type="text" id="imageUrlInput" placeholder="Paste image URL (https://...)">
+            <button onclick="saveProductImage()">Save Image</button>
         </div>
 
         <div id="checkout-form">
@@ -654,7 +691,6 @@
                 headers: { "Accept": "application/json" }
             }).then(response => {
                 if (response.ok) {
-                    // Deduct stock for ordered items
                     const state = getStockState();
                     cart.forEach(c => {
                         const map = {
@@ -835,9 +871,50 @@
             }).join("");
         }
 
-        // Show saved cart and stock when page loads
+        // --- Image Changer System ---
+        function getImageState() {
+            return JSON.parse(localStorage.getItem("imageState") || "{}");
+        }
+
+        function setImageState(state) {
+            localStorage.setItem("imageState", JSON.stringify(state));
+        }
+
+        function saveProductImage() {
+            const id = document.getElementById("imageProductSelect").value;
+            const url = document.getElementById("imageUrlInput").value.trim();
+
+            if (!url) {
+                alert("Please paste an image URL first.");
+                return;
+            }
+
+            const state = getImageState();
+            state[id] = url;
+            setImageState(state);
+            renderImages();
+
+            // Clear input
+            document.getElementById("imageUrlInput").value = "";
+            alert("Image updated for " + id + "!");
+        }
+
+        function renderImages() {
+            const state = getImageState();
+
+            document.querySelectorAll(".product").forEach(product => {
+                const id = product.getAttribute("data-id");
+                if (state[id]) {
+                    const img = product.querySelector("img");
+                    if (img) img.src = state[id];
+                }
+            });
+        }
+
+        // Show saved cart, stock and images when page loads
         updateCart();
         renderStock();
+        renderImages();
     </script>
 
 </body>

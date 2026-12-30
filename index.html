@@ -158,7 +158,8 @@
         body.light-mode #cart-box,
         body.light-mode #checkout-form,
         body.light-mode #info details,
-        body.light-mode #admin-stock {
+        body.light-mode #admin-stock,
+        body.light-mode #admin-images {
             background: rgba(255, 255, 255, 0.6);
         }
         .product h3 { margin: 10px 0; }
@@ -894,7 +895,6 @@
             setImageState(state);
             renderImages();
 
-            // Clear input
             document.getElementById("imageUrlInput").value = "";
             alert("Image updated for " + id + "!");
         }

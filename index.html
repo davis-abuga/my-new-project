@@ -305,11 +305,30 @@
             margin-right: auto;
         }
         #stock-toggles button {
-            display: block;
-            margin: 6px auto;
-            padding: 8px 16px;
+            display: inline-block;
+            margin: 6px 4px;
+            padding: 6px 12px;
             font-size: 14px;
             animation: none;
+        }
+        .stock-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin: 8px 0;
+            flex-wrap: wrap;
+        }
+        .stock-row button {
+            padding: 4px 10px;
+            font-size: 14px;
+            animation: none;
+        }
+        .stock-row input {
+            width: 60px;
+            padding: 4px;
+            margin: 0;
+            text-align: center;
         }
         @media (max-width: 600px) {
             nav a, #themeToggle {
@@ -351,7 +370,7 @@
             <button onclick="filterCategory('accessories')">Accessories</button>
         </div>
         <div class="shop">
-            <div class="product" data-id="tshirt" data-category="clothing">
+            <div class="product" data-id="tshirt" data-category="clothing" data-stock="5">
                 <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=300&h=200&fit=crop" alt="T-Shirt">
                 <span class="stock-badge"></span>
                 <h3>T-Shirt</h3>
@@ -359,7 +378,7 @@
                 <button class="cart-btn" onclick="addToCart('T-Shirt', 20)">Add to Cart</button>
             </div>
 
-            <div class="product" data-id="cap" data-category="accessories">
+            <div class="product" data-id="cap" data-category="accessories" data-stock="5">
                 <img src="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=300&h=200&fit=crop" alt="Cap">
                 <span class="stock-badge"></span>
                 <h3>Cap</h3>
@@ -367,7 +386,7 @@
                 <button class="cart-btn" onclick="addToCart('Cap', 15)">Add to Cart</button>
             </div>
 
-            <div class="product" data-id="hoodie" data-category="clothing">
+            <div class="product" data-id="hoodie" data-category="clothing" data-stock="5">
                 <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=300&h=200&fit=crop" alt="Hoodie">
                 <span class="stock-badge"></span>
                 <h3>Hoodie</h3>
@@ -375,7 +394,7 @@
                 <button class="cart-btn" onclick="addToCart('Hoodie', 40)">Add to Cart</button>
             </div>
 
-            <div class="product" data-id="jacket" data-category="clothing">
+            <div class="product" data-id="jacket" data-category="clothing" data-stock="0">
                 <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=300&h=200&fit=crop" alt="Jacket">
                 <span class="stock-badge"></span>
                 <h3>Jacket</h3>
@@ -383,7 +402,7 @@
                 <button class="cart-btn" onclick="addToCart('Jacket', 55)">Add to Cart</button>
             </div>
 
-            <div class="product" data-id="sneakers" data-category="accessories">
+            <div class="product" data-id="sneakers" data-category="accessories" data-stock="5">
                 <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300&h=200&fit=crop" alt="Sneakers">
                 <span class="stock-badge"></span>
                 <h3>Sneakers</h3>
@@ -391,7 +410,7 @@
                 <button class="cart-btn" onclick="addToCart('Sneakers', 65)">Add to Cart</button>
             </div>
 
-            <div class="product" data-id="watch" data-category="accessories">
+            <div class="product" data-id="watch" data-category="accessories" data-stock="3">
                 <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300&h=200&fit=crop" alt="Watch">
                 <span class="stock-badge"></span>
                 <h3>Watch</h3>
@@ -635,6 +654,25 @@
                 headers: { "Accept": "application/json" }
             }).then(response => {
                 if (response.ok) {
+                    // Deduct stock for ordered items
+                    const state = getStockState();
+                    cart.forEach(c => {
+                        const map = {
+                            "T-Shirt": "tshirt",
+                            "Cap": "cap",
+                            "Hoodie": "hoodie",
+                            "Jacket": "jacket",
+                            "Sneakers": "sneakers",
+                            "Watch": "watch"
+                        };
+                        const key = map[c.item];
+                        if (key && state[key] !== undefined) {
+                            state[key] = Math.max(0, state[key] - c.qty);
+                        }
+                    });
+                    setStockState(state);
+                    renderStock();
+
                     showOrderSuccess(`✅ Order ${orderNumber} placed! Total: $${total}. Thank you, ${name}! We will contact you on ${phone}.`);
                     cart = [];
                     updateCart();
@@ -729,18 +767,32 @@
             btn.style.display = window.scrollY > 300 ? "block" : "none";
         });
 
-        // --- Stock Control System ---
+        // --- Stock Control System (number-based) ---
         function getStockState() {
-            return JSON.parse(localStorage.getItem("stockState") || "{}");
+            const saved = JSON.parse(localStorage.getItem("stockState") || "{}");
+            document.querySelectorAll(".product").forEach(p => {
+                const id = p.getAttribute("data-id");
+                if (saved[id] === undefined) {
+                    saved[id] = parseInt(p.getAttribute("data-stock") || "0", 10);
+                }
+            });
+            return saved;
         }
 
         function setStockState(state) {
             localStorage.setItem("stockState", JSON.stringify(state));
         }
 
-        function toggleStock(id) {
+        function adjustStock(id, delta) {
             const state = getStockState();
-            state[id] = state[id] === false ? true : false;
+            state[id] = Math.max(0, (state[id] || 0) + delta);
+            setStockState(state);
+            renderStock();
+        }
+
+        function setStockDirect(id, value) {
+            const state = getStockState();
+            state[id] = Math.max(0, parseInt(value || "0", 10));
             setStockState(state);
             renderStock();
         }
@@ -750,13 +802,14 @@
 
             document.querySelectorAll(".product").forEach(product => {
                 const id = product.getAttribute("data-id");
-                const inStock = state[id] !== false;
+                const qty = state[id] || 0;
+                const inStock = qty > 0;
 
                 const badge = product.querySelector(".stock-badge");
                 const btn = product.querySelector(".cart-btn");
 
                 if (inStock) {
-                    badge.textContent = "In Stock";
+                    badge.textContent = "In Stock (" + qty + ")";
                     badge.className = "stock-badge in-stock";
                     btn.disabled = false;
                 } else {
@@ -770,9 +823,16 @@
             box.innerHTML = Array.from(document.querySelectorAll(".product")).map(p => {
                 const id = p.getAttribute("data-id");
                 const name = p.querySelector("h3").textContent;
-                const inStock = state[id] !== false;
-                return `<button onclick="toggleStock('${id}')">${name}: ${inStock ? "🟢 In Stock" : "🔴 Out of Stock"}</button>`;
-            }).join("<br>");
+                const qty = state[id] || 0;
+                return `
+                    <div class="stock-row">
+                        <span>${name}: <strong>${qty}</strong></span>
+                        <button onclick="adjustStock('${id}', 1)">➕</button>
+                        <button onclick="adjustStock('${id}', -1)">➖</button>
+                        <input type="number" min="0" value="${qty}" onchange="setStockDirect('${id}', this.value)">
+                    </div>
+                `;
+            }).join("");
         }
 
         // Show saved cart and stock when page loads
